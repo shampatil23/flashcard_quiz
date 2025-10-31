@@ -1,0 +1,52 @@
+{
+  "rules": {
+    "Users": {
+      "$uid": {
+        ".read": "$uid === auth.uid",
+        ".write": "$uid === auth.uid",
+        "profile": {
+          ".validate": "newData.hasChildren(['name', 'age', 'weight', 'dailyStepsGoal', 'dailyCaloriesGoal'])",
+          "name": {
+            ".validate": "newData.isString() && newData.val().length > 0"
+          },
+          "age": {
+            ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() < 150"
+          },
+          "weight": {
+            ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() < 500"
+          },
+          "dailyStepsGoal": {
+            ".validate": "newData.isNumber() && newData.val() > 0"
+          },
+          "dailyCaloriesGoal": {
+            ".validate": "newData.isNumber() && newData.val() > 0"
+          }
+        },
+        "activities": {
+          "$date": {
+            ".validate": "newData.hasChildren(['steps', 'totalCalories', 'activeMinutes'])",
+            "steps": {
+              ".validate": "newData.isNumber() && newData.val() >= 0"
+            },
+            "totalCalories": {
+              ".validate": "newData.isNumber() && newData.val() >= 0"
+            },
+            "activeMinutes": {
+              ".validate": "newData.isNumber() && newData.val() >= 0"
+            },
+            "workouts": {
+              "$workoutId": {
+                ".validate": "newData.hasChildren(['type', 'duration', 'calories', 'timestamp'])"
+              }
+            }
+          }
+        },
+        "weeklySummary": {
+          "$weekStart": {
+            ".validate": "newData.hasChildren(['totalSteps', 'totalCalories', 'totalWorkouts', 'totalActiveMinutes'])"
+          }
+        }
+      }
+    }
+  }
+}
